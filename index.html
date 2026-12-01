@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DisasterLens | Disaster assessment</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+ <div class="brand"><div class="brandmark">D</div><div><b>DisasterLens</b><small>DISASTER ASSESSMENT</small></div></div>
+ <div class="header-right"><span class="live-dot"></span> Browser demo <span class="header-divider"></span><span>Help</span></div>
+</header>
+<main>
+ <section class="welcome">
+  <div><div class="eyebrow">YOUR RESPONSE WORKSPACE</div><h1>Understand the impact.<br><em>Plan the response.</em></h1><p>Upload an aerial image to get a quick, preliminary view of areas that may need attention.</p></div>
+  <div class="welcome-icon" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="earth">⌖</div></div>
+ </section>
+ <div class="steps"><div class="step active"><span>1</span> Add image</div><div class="step"><span>2</span> Review map</div><div class="step"><span>3</span> Get report</div></div>
+ <section class="main-grid">
+  <div class="left-col">
+   <section class="card">
+    <div class="card-title"><div><span class="number">01</span><h2>Start an assessment</h2><p>Choose what happened and add your image.</p></div><span class="chip">INPUT</span></div>
+    <label for="event">What type of disaster?</label>
+    <select id="event"><option>Flood</option><option>Cyclone</option><option>Earthquake</option><option>Landslide</option></select>
+    <label for="frequency">How often are observations collected?</label>
+    <select id="frequency"><option>Hourly</option><option selected>Daily</option><option>Weekly</option><option>Monthly</option></select>
+    <label>Upload a satellite or drone image</label>
+    <label class="upload" for="imageFile" id="dropArea"><span class="upload-icon">↑</span><b id="uploadTitle">Choose an image</b><small id="uploadSub">JPG, PNG or WEBP · Click to browse</small><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <div class="coord-row"><div><label for="lat">Latitude <small>(optional)</small></label><input id="lat" type="number" step="any" placeholder="e.g. 13.08"></div><div><label for="lon">Longitude <small>(optional)</small></label><input id="lon" type="number" step="any" placeholder="e.g. 80.27"></div></div>
+    <button id="analyse" disabled>Analyse image <span>→</span></button>
+    <p class="hint">Your image is analysed on this device. It is not uploaded.</p>
+   </section>
+   <section class="card result-card">
+    <div class="card-title"><div><span class="number">02</span><h2>Image overview</h2><p id="fileName">Your uploaded image will appear here.</p></div><span class="chip" id="status">WAITING</span></div>
+    <div class="image-stage"><canvas id="canvas" width="900" height="480"></canvas><div id="empty"><div class="empty-symbol">▧</div><b>No image yet</b><small>Upload an image above to see it here.</small></div></div>
+    <div class="image-legend"><span><i></i> Possible water-like pixels</span><span id="dimensions">—</span></div>
+   </section>
+  </div>
+  <div class="right-col">
+   <section class="card map-card">
+    <div class="card-title"><div><span class="number">03</span><h2>Map location</h2><p>See the area on the map.</p></div><span class="chip">MAP</span></div>
+    <div id="map"><div class="map-message">Loading map…</div></div>
+    <div class="map-foot"><span class="map-pin">●</span><span id="mapLabel">Demo view of India. Add coordinates to place your marker.</span></div>
+    <button class="outline-btn" id="updateMap">Update map from coordinates</button>
+   </section>
+   <section class="card report-card">
+    <div class="card-title"><div><span class="number">04</span><h2>What should happen next?</h2><p>Your quick response summary.</p></div></div>
+    <div id="briefing" class="briefing"><div class="brief-icon">✦</div><b>Your report will appear here</b><p>First upload an image and select <b>Analyse image</b>.</p></div>
+    <div class="stats"><div><small>Possible affected area</small><b id="coverage">—</b></div><div><small>Detected groups</small><b id="regions">—</b></div></div>
+    <button id="report" disabled>Download report <span>↓</span></button>
+   </section>
+   <div class="disclaimer"><b>Prototype, not an emergency service.</b> Results are approximate and must be checked by experts before action.</div>
+  </div>
+ </section>
+ <footer>DisasterLens · Student project prototype</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body></html>
